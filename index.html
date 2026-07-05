@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio — Cut Nayla Balqis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg: #F9F6F0;                
+    --surface: #FFFFFF;           
+    --surface-alt: #F3ECE2;       
+    --accent: #C89B91;            
+    --accent-dim: #A87D74;        
+    --accent-warm: #4A6B82;       
+    --text: #2C3E50;              
+    --text-muted: #64748B;        
+    --border: rgba(44, 62, 80, 0.1); 
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    --max-w: 1080px;
+    --shadow: 0 4px 20px rgba(168, 141, 132, 0.08); 
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    
+    /* 
+      CLOUD NODE & PERIPHERAL BUBBLE PATTERN:
+      - Lapisan 1 & 2: Node inti jaringan di area tengah-atas halaman.
+      - Lapisan 3, 4, 5, 6: Partikel gelembung data (bubbles) yang mengelompok di pinggir kiri dan kanan.
+      - Lapisan 7 & 8: Gradasi ambiance lembut sebagai fondasi warna.
+      
+      CATATAN PERBAIKAN:
+      Sebelumnya background di-tile ulang tiap 1400px (background-repeat: repeat-y)
+      sehingga muncul "sambungan/potongan" yang terlihat jelas tiap section saat discroll.
+      Sekarang background dikunci sebagai satu lapisan penuh yang fixed relatif ke
+      viewport (background-attachment: fixed + no-repeat), sehingga gradiennya
+      terasa menggulir halus mengikuti scroll tanpa ada garis potongan sama sekali.
+      Warna, posisi titik, dan opacity setiap gradient TIDAK diubah sama sekali.
+    */
+    background-image: 
+      /* Node Inti Jaringan (Tetap Dipertahankan) */
+      radial-gradient(circle at 30% 20%, rgba(74, 107, 130, 0.22) 0%, rgba(74, 107, 130, 0.22) 6px, transparent 8px),
+      radial-gradient(circle at 70% 35%, rgba(200, 155, 145, 0.25) 0%, rgba(200, 155, 145, 0.25) 5px, transparent 7px),
+      
+      /* Kluster Gelembung di Pinggir KIRI (Perpaduan Biru Cloud & Cokelat Aksen) */
+      radial-gradient(circle at 5% 15%, rgba(74, 107, 130, 0.23) 0%, rgba(74, 107, 130, 0.23) 14px, transparent 15px),
+      radial-gradient(circle at 8% 18%, rgba(200, 155, 145, 0.18) 0%, rgba(200, 155, 145, 0.18) 24px, transparent 25px),
+      radial-gradient(circle at 3% 45%, rgba(74, 107, 130, 0.2) 0%, rgba(74, 107, 130, 0.2) 18px, transparent 19px),
+      radial-gradient(circle at 6% 75%, rgba(200, 155, 145, 0.22) 0%, rgba(200, 155, 145, 0.22) 12px, transparent 13px),
+      
+      /* Kluster Gelembung di Pinggir KANAN (Perpaduan Biru Cloud & Cokelat Aksen) */
+      radial-gradient(circle at 95% 25%, rgba(200, 155, 145, 0.24) 0%, rgba(200, 155, 145, 0.24) 20px, transparent 21px),
+      radial-gradient(circle at 92% 28%, rgba(74, 107, 130, 0.18) 0%, rgba(74, 107, 130, 0.18) 15px, transparent 16px),
+      radial-gradient(circle at 97% 60%, rgba(200, 155, 145, 0.22) 0%, rgba(200, 155, 145, 0.22) 30px, transparent 31px),
+      radial-gradient(circle at 94% 85%, rgba(74, 107, 130, 0.25) 0%, rgba(74, 107, 130, 0.25) 16px, transparent 17px),
+      
+      /* Ambiance Gradasi Lembut Utama */
+      linear-gradient(135deg, rgba(74, 107, 130, 0.18) 0%, transparent 50%),
+      linear-gradient(225deg, rgba(200, 155, 145, 0.22) 0%, transparent 50%);
+    
+    /* 
+      Background sekarang satu lapisan penuh (cover viewport), tidak di-tile,
+      dan dikunci posisinya (fixed) supaya tidak ada batas/sambungan yang
+      terlihat saat halaman discroll. Efeknya: gradient terasa "mengambang"
+      dan bergulir halus mengikuti scroll konten, tanpa garis potongan.
+    */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent); color:#FFFFFF; }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{ max-width:var(--max-w); margin:0 auto; padding:0 28px; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.9rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-dim); /* Menjamin warna cokelat aksen yang seragam */
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background:var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 6px var(--accent);
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; color: var(--text); }
+
+  /* NAV */
+/* ================= NAV BAR KAPSUL UPDATE ================= */
+  header.nav {
+    position: fixed; 
+    top: 20px; /* Memberikan jarak dari atas layar */
+    left: 0; 
+    right: 0; 
+    z-index: 50;
+    background: transparent; /* Menghilangkan background full-width */
+    border-bottom: none; /* Menghilangkan border bawah bawaan */
+  }
+
+  .nav-inner {
+    max-width: var(--max-w); 
+    margin: 0 auto; 
+    padding: 0 28px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* Membuat kapsul berada tepat di tengah */
+  }
+
+  /* Kapsul untuk Nav Links */
+  .nav-capsule {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(44, 62, 80, 0.1);
+    padding: 10px 28px;
+    border-radius: 100px; /* Membuat bentuk kapsul sempurna */
+    box-shadow: 0 8px 32px rgba(168, 141, 132, 0.1);
+  }
+
+  /* Sesuaikan gap tautan agar pas di dalam kapsul */
+  .nav-links { 
+    display: flex; 
+    gap: 24px; 
+    list-style: none; 
+  }
+
+  .nav-links a{
+    font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.06em;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--accent-dim); }
+
+  /* LINK FONT TAMBAHAN UNTUK NAMA YANG AESTHETIC */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+  /* HERO LAYOUT UPDATE: Split 2 Sisi (Kiri & Kanan) */
+  .hero {
+    padding: 200px 0 140px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+  }
+  
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+  }
+
+  /* LIVE TYPING CONTAINER STYLE */
+  .typing-container {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    min-height: 24px;
+  }
+
+  /* TYPOGRAPHY UTAMA (FULLNAME AESTHETIC) */
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* Variasi Font Serif Elegan untuk Nama */
+  .hero h1 .serif-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent-dim);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* BUTTON STYLES */
+  .cta-row { 
+    display: flex; 
+    gap: 16px; 
+    flex-wrap: wrap; 
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-alt);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* SECTION SHARED */
+  section{ padding:88px 0; border-bottom:1px solid var(--border); }
+  .section-head{ margin-bottom:44px; }
+  .section-head h2{ font-size:clamp(1.6rem,3vw,2.1rem); margin-top:10px; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .about-content p{ 
+    color: var(--text-muted); /* Ini yang mengunci warna paragraf menjadi abu-abu bawaan */
+    font-size: 1.05rem; 
+    margin-bottom: 16px; 
+    max-width: 75ch; 
+  }
+
+  /* EDUCATION & EXPERIENCE SHARED GRID */
+  .edu-exp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .info-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+  .info-sub { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-dim); margin-bottom: 12px; display: block; font-weight: 600; }
+  .info-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; display: block; }
+  .info-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* TOOLS */
+  .tools-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:14px;
+  }
+  .tool-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 16px;
+    transition:all .2s ease;
+    box-shadow: var(--shadow);
+  }
+  .tool-card:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .tool-card .tool-name{ font-family:var(--font-mono); font-size:0.92rem; font-weight: 600; }
+  .tool-card .tool-cat{ color:var(--text-muted); font-size:0.72rem; margin-top:6px; text-transform:uppercase; letter-spacing:0.05em; }
+
+  /* SKILLS */
+  .skills-cols{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:34px 44px;
+  }
+  .skill-group h3{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--text);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:14px;
+    font-weight:600;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:0.85rem;
+    padding:7px 13px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    color:var(--text);
+    background:var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+
+  /* PROJECTS */
+  .project-list{ display:flex; flex-direction:column; gap:18px; }
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px 28px;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:24px;
+    box-shadow: var(--shadow);
+  }
+  .project-id{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--accent-dim);
+    font-weight: 600;
+  }
+  .project-id .period{
+    display:block; color:var(--text-muted); font-size:0.72rem; margin-top:6px; font-weight: 400;
+  }
+  .project-card h3{ font-size:1.15rem; margin-bottom:4px; }
+  .project-loc{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); margin-bottom:12px; display:block; }
+  .project-card ul{ list-style:none; margin-bottom:14px; }
+  .project-card li{
+    position:relative; padding-left:18px; color:var(--text-muted);
+    font-size:0.94rem; margin-bottom:7px;
+  }
+  .project-card li::before{
+    content:"›"; position:absolute; left:0; color:var(--accent); font-weight: bold;
+  }
+  .stack-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .stack-tag{
+    font-family:var(--font-mono); font-size:0.68rem;
+    background:var(--surface-alt); color:var(--text);
+    padding:4px 9px; border-radius:5px; letter-spacing:0.02em;
+    font-weight: 500;
+  }
+
+  /* CONNECT */
+  .connect{ text-align:center; }
+  .connect h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px; }
+  .connect p{ color:var(--text-muted); max-width:50ch; margin:0 auto 34px; }
+  .connect-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .connect-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 26px;
+    min-width:190px;
+    transition:all .2s ease;
+    box-shadow: var(--shadow);
+  }
+  .connect-card:hover{ border-color:var(--accent); transform:translateY(-3px); }
+  .connect-card .clabel{
+    font-family:var(--font-mono); font-size:0.68rem; color:var(--accent-dim);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px; display:block; font-weight: 600;
+  }
+  .connect-card .cvalue{ font-size:0.95rem; color: var(--text); }
+
+  footer{
+    padding:30px 0 50px;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--text-muted);
+  }
+
+  /* RESPONSIVE TIMING */
+  @media (max-width: 768px) {
+    .hero { padding: 140px 0 80px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-right { padding-left: 0; border-left: none; }
+
+    /* 
+      Pada mobile, background-attachment: fixed kadang menyebabkan lag/flicker
+      di beberapa browser (terutama Safari iOS). Jadi khusus mobile kita pakai
+      scroll biasa tapi tetap no-repeat & cover, supaya tetap tidak ada
+      sambungan/potongan yang terlihat.
+    */
+    body {
+      background-attachment: scroll;
+      background-size: cover;
+    }
+  }
+
+/* FRAME FOTO DI PAGE 2 (About Me) - UPDATED TO ABSTRACT BLOB */
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1; /* Diubah menjadi 1:1 agar bentuk bulat blob seimbang */
+    
+    /* Bentuk blob abstrak organik */
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; 
+    
+    /* Pinggiran cokelat aesthetic menggunakan warna dasar --accent-dim dengan opacity halus */
+    border: 7px solid rgba(168, 125, 116, 0.4); 
+    
+    padding: 1px;
+    background: transparent; /* Menghilangkan background kotak lama */
+    box-shadow: var(--shadow);
+    transition: border-radius 1s ease-in-out;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    /* Menyamakan bentuk potongan gambar dengan frame abstraknya */
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; 
+    background-color: #e2d9cd; 
+    transition: border-radius 1s ease-in-out;
+  }
+
+  /* Efek interaktif halus saat kursor mendekati foto */
+  .photo-frame:hover, .photo-frame:hover img {
+    border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+</style>
+</head>
+<body>
+
+<!-- NAV BAR -->
+<header class="nav">
+  <div class="nav-inner">
+    
+    <!-- Kapsul pembungkus menu (Sekarang otomatis center) -->
+    <nav class="nav-capsule">
+      <ul class="nav-links">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#education">Edukasi</a></li>
+        <li><a href="#experience">Pengalaman</a></li>
+        <li><a href="#skills">Skill</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#connect">Kontak</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- 1. HERO SECTION (Page 1) — UPDATED TO SPLIT LAYOUT -->
+<section class="hero" style="position: relative; min-height: 97vh; padding-bottom: 200px">
+  <div class="wrap" style="width: 100%;">
+    <div class="hero-grid">
+
+      <!-- SISI KIRI: Live Typing & Nama Utama -->
+      <div class="hero-left">
+        <div class="typing-container" style="display: flex; align-items: center;">
+          <span id="typing-text"></span>
+          <span style="animation: blink 1s infinite; color: var(--accent-dim); margin-left: 2px; font-weight: bold;">|</span>
+        </div>
+        <h1>
+          <span class="serif-name">Cut Nayla Balqis</span> 
+        </h1>
+      </div>
+
+      <!-- SISI KANAN: Perkenalan Singkat, Lokasi, CTA & Sosmed -->
+      <div class="hero-right">
+        <!-- Jarak margin-bottom dikurangi dari 16px menjadi 10px agar lebih dekat ke lokasi -->
+        <p class="hero-desc" style="margin-bottom: 10px; font-size: 0.98rem;">
+          Developing <strong>IoT communication system</strong>  architectures with cloud integration. Passionate about <strong>cloud computing</strong>  and <strong>cybersecurity</strong>.
+        </p>
+        
+        <!-- Detail Lokasi dengan Icon Aesthetic & No Color -->
+        <div class="hero-location" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-dim); opacity: 0.65; margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
+          <svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Langsa, Indonesia
+        </div>
+
+<!-- Tombol Aksi Utama (Jarak ke bawah dinaikkan dengan margin-bottom: 40px) -->
+        <div class="cta-row" style="margin-bottom: 40px; gap: 12px;">
+          <a href="#connect" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.78rem;">Hire Me</a>
+          <a href="#" class="btn btn-ghost" style="padding: 10px 20px; font-size: 0.78rem;">Download CV</a>
+        </div>
+
+        <!-- Baris Icon Sosial Media (Gap antar icon tetap 24px seperti sebelumnya) -->
+        <div class="social-row" style="display: flex; gap: 24px; align-items: center; width: 100%;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-right: -4px;">Find me:</span>
+          
+          <!-- LinkedIn -->
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+
+          <!-- GitHub -->
+          <a href="#" target="_blank" rel="noopener" aria-label="GitHub" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:cutnayla.balqis@gmail.com" aria-label="Email" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/cnayla_balqis" target="_blank" rel="noopener" aria-label="Instagram" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- PENANDA TAHUN: Mengunci posisi tepat di atas batas bawah section tanpa merusak grid -->
+      <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 80px); max-width: 1200px; display: flex; justify-content: center; align-items: center; pointer-events: none; box-sizing: border-box;">
+        <div style="font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); opacity: 0.4;">
+          © 2026 Cut Nayla Balqis
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT ME SECTION (Page 2) -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-content">
+      <!-- Menggunakan class eyebrow murni; otomatis merubah teks menjadi ROSE dan ukurannya membesar seragam -->
+      <p class="eyebrow">01 — About Me</p>
+      
+      <!-- Paragraf di bawah ini akan otomatis kembali ke warna abu-abu semula (var(--text-muted)) -->
+      <p>Saya lulusan S1 Teknik Komputer dari Universitas Syiah Kuala dengan fokus mendalam pada Jaringan Komputer, Internet of Things (IoT), dan Cloud Computing. Saya memiliki spesialisasi dalam merancang sistem komunikasi nirkabel berbasis LoRaWAN serta mengintegrasikannya dengan arsitektur cloud terdistribusi, seperti AWS Cloud.</p>
+      <p>Selain keahlian teknis di bidang infrastruktur IoT dan komputasi awan, saya memiliki dasar yang kuat dalam keamanan jaringan (*cybersecurity*). Saya juga berpengalaman dalam memimpin tim riset berbasis produk inovatif dan sangat menyukai penyelesaian masalah kompleks pada integrasi perangkat keras ke sistem jaringan.</p>
+    </div>
+
+    <!-- Foto Berpindah ke Sini (Page 2) -->
+    <div>
+      <div class="photo-frame">
+        <img src="IMG_3876.JPG" alt="Foto Cut Nayla Balqis">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. EDUCATION SECTION -->
+<section id="education">
+  <div class="wrap">
+    <!-- TAMBAHKAN style="margin-bottom: 34px;" DI SINI -->
+    <p class="eyebrow" style="margin-bottom: 34px;">education</p>
+    
+    <div class="edu-exp-grid">
+      <!-- Edukasi 1 -->
+      <div class="info-card">
+        <h3>Universitas Syiah Kuala</h3>
+        <span class="info-sub">S1 Teknik Komputer</span>
+        <span class="info-meta">2021 — 2025 · IPK: 3.64 / 4.00 · Banda Aceh</span>
+        <p>Focuses on computer networks and High Performance Computing (HPC). Actively participates as a spiritual staff in the HIMATEKKOM organization and the Seulanga community.</p>
+      </div>
+
+      <!-- TAB BUBBLE BARU -->
+      <div class="info-card">
+        <h3>SMA Negeri 3 Kota Langsa</h3>
+        <span class="info-sub">Natural Science</span>
+        <span class="info-meta">2018 — 2021 · Langsa</span>
+        <p>Actively participated in the Islamic Student Organization (PELITA) and several competitions such as OSN and the German Language Olympiad</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXPERIENCE SECTION -->
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom: 34px;">work experience</p>
+    <div class="edu-exp-grid" style="gap: 18px;">
+      <div class="info-card">
+        <h3>Ketua Tim Riset (PKM-KC)</h3>
+        <span class="info-sub">Kemendikbudristek RI / USK</span>
+        <span class="info-meta">2024 · PIMNAS 37</span>
+        <p>Memimpin tim beranggotakan 5 orang dalam mengembangkan sistem deteksi sampah irigasi berbasis otomasi. Berhasil lolos pendanaan nasional dan maju menjadi salah satu delegasi universitas di PIMNAS 37.</p>
+      </div>
+      <div class="info-card">
+        <h3>IT Support (Magang)</h3>
+        <span class="info-sub">BPS Provinsi Aceh</span>
+        <span class="info-meta">Agt — Sep 2024 · Banda Aceh</span>
+        <p>Membangun sistem deteksi ancaman (Intrusion Detection System) DDoS menggunakan Snort pada server berbasis Linux dan mengintegrasikan bot alert otomatis berbasis Telegram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SKILLS SECTION -->
+<style>
+  #skills {
+    padding: 60px 0;
+  }
+  
+  .skills-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 32px;
+    width: 100%;
+  }
+
+  /* CARD KEMBALI NETRAL (Tanpa border kemerahan) */
+  .skill-card {
+    background: #ffffff; 
+    border: 1px solid #f1f5f9; /* Kembali ke border netral yang sangat tipis */
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+    border-color: #e2e8f0;
+  }
+
+  .skill-card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* PENATAAN KAPSUL SUB SKILL */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  /* KAPSUL SUB-SKILL DENGAN BORDER DUSTY ROSE (Sentuhan Kecokelatan Lembut) */
+  .chip {
+    background-color: #fffaf9; /* Latar belakang putih dengan rona rose super lembut */
+    color: #8c6d67; /* Warna teks senada dengan dusty rose kecokelatan */
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #e1c7c2; /* Border Dusty Rose Lembut mendekati cokelat */
+    transition: all 0.2s ease;
+  }
+  
+  /* Efek ketika kursor mendekati area card atau chip secara spesifik */
+  .skill-card:hover .chip {
+    background-color: #fcf1ef; /* Sedikit lebih hangat saat card di-hover */
+    border-color: #d3b4ae;
+  }
+
+  .chip:hover {
+    background-color: #bfa39e !important; /* Warna dusty rose kecokelatan yang lebih pekat saat di-hover */
+    color: #ffffff !important;
+    border-color: #bfa39e !important;
+    transform: scale(1.03);
+  }
+
+  /* AREA STRUKTUR USING */
+  .tools-wrapper {
+    margin-top: auto;
+  }
+
+  .tools-title {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-weight: 700;
+    display: block;
+  }
+
+  /* BUBBLE USING KAPSUL */
+  .tools-footer-capsule {
+    background: #f8fafc;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid #f1f5f9;
+    width: max-content;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  /* ICON DENGAN WARNA ASLI */
+  .logo-row img {
+    height: 18px; 
+    width: auto;
+    filter: none;
+    opacity: 0.9;
+    transition: transform 0.2s ease;
+  }
+
+  .logo-row img:hover {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .skills-cols {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom: 34px;">Skill</p>
+    
+    <div class="skills-cols">
+      
+      <!-- Card 1. IoT & Embedded Systems -->
+      <div class="skill-card">
+        <div>
+          <h3>IoT &amp; Embedded Systems</h3>
+          <div class="chip-row">
+            <span class="chip">LoRaWAN</span>
+            <span class="chip">ESP32</span>
+            <span class="chip">Integrasi Sensor</span>
+            <span class="chip">MQTT</span>
+          </div>
+        </div>
+        <div class="tools-wrapper">
+          <span class="tools-title">Using</span>
+          <div class="tools-footer-capsule">
+            <div class="logo-row">
+              <img src="https://cdn.simpleicons.org/arduino/00979D" alt="Arduino IDE" title="Arduino IDE" />
+              <img src="https://www.thethingsnetwork.org/docs/lorawan/icon.png" alt="LoRaWAN" title="LoRaWAN / TTN" />
+              <img src="https://cdn.simpleicons.org/esphome/41BDF5" alt="Integrasi Sensor" title="Sensor Integration" />
+              <img src="https://www.pngfind.com/pngs/m/73-731630_aws-iot-logo-compasspoint-nonprofit-services-hd-png.png" alt="MQTT" title="MQTT (Mosquitto)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2. Cloud Computing -->
+      <div class="skill-card">
+        <div>
+          <h3>Cloud Computing</h3>
+          <div class="chip-row">
+            <span class="chip">AWS IoT Core</span>
+            <span class="chip">AWS Lambda</span>
+            <span class="chip">DynamoDB</span>
+            <span class="chip">Cloud Foundations</span>
+          </div>
+        </div>
+        <div class="tools-wrapper">
+          <span class="tools-title">Using</span>
+          <div class="tools-footer-capsule">
+            <div class="logo-row">
+              <img src="https://www.logo.wine/a/logo/Amazon_Web_Services/Amazon_Web_Services-Logo.wine.svg" alt="AWS" title="Amazon Web Services" />
+              <img src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="GCP" title="Google Cloud Platform" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3. Jaringan & Keamanan -->
+      <div class="skill-card">
+        <div>
+          <h3>Jaringan &amp; Keamanan</h3>
+          <div class="chip-row">
+            <span class="chip">Desain Topologi</span>
+            <span class="chip">Snort (IDS)</span>
+            <span class="chip">NetSec &amp; CTF</span>
+            <span class="chip">Packet Tracer</span>
+          </div>
+        </div>
+        <div class="tools-wrapper">
+          <span class="tools-title">Using</span>
+          <div class="tools-footer-capsule">
+            <div class="logo-row">
+              <img src="https://cdn.simpleicons.org/cisco/147B96" alt="Cisco" title="Cisco Systems" />
+              <img src="https://cdn.simpleicons.org/wireshark/167EAA" alt="Wireshark" title="Wireshark" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/PuTTY_Icon.svg/1280px-PuTTY_Icon.svg.png" alt="PuTTY" title="Putty" />
+              <img src="https://images.icon-icons.com/2699/PNG/512/snort_logo_icon_167981.png" alt="Snort" title="Ids Snort" />
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4. Pemrograman & Manajemen -->
+      <div class="skill-card">
+        <div>
+          <h3>Pemrograman &amp; Manajemen</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">C / C++</span>
+            <span class="chip">Manajemen Tim</span>
+            <span class="chip">Analisis Masalah</span>
+          </div>
+        </div>
+        <div class="tools-wrapper">
+          <span class="tools-title">Using</span>
+          <div class="tools-footer-capsule">
+            <div class="logo-row">
+              <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" />
+              <img src="https://cdn.simpleicons.org/c/A8B9CC" alt="C" title="C Programming" />
+              <img src="https://cdn.simpleicons.org/cplusplus/00599C" alt="C++" title="C++ Programming" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. TOOLS SECTION -->
+<section id="tools">
+  <div class="wrap">
+    <p class="eyebrow">05 — Tools</p>
+    <div class="section-head"><h2>Tools yang Sering Digunakan</h2></div>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-name">AWS Console</div><div class="tool-cat">Cloud</div></div>
+      <div class="tool-card"><div class="tool-name">AWS IoT Core</div><div class="tool-cat">Cloud</div></div>
+      <div class="tool-card"><div class="tool-name">Arduino IDE</div><div class="tool-cat">Embedded</div></div>
+      <div class="tool-card"><div class="tool-name">Cisco Packet Tracer</div><div class="tool-cat">Jaringan</div></div>
+      <div class="tool-card"><div class="tool-name">Snort</div><div class="tool-cat">Security</div></div>
+      <div class="tool-card"><div class="tool-name">Linux (Ubuntu)</div><div class="tool-cat">Sistem Operasi</div></div>
+      <div class="tool-card"><div class="tool-name">GitHub</div><div class="tool-cat">Version Control</div></div>
+      <div class="tool-card"><div class="tool-name">Google Sheets</div><div class="tool-cat">Data &amp; Dokumen</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROJECTS SECTION -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">06 — Proyek</p>
+    <div class="section-head"><h2>Proyek yang Pernah Dikerjakan</h2></div>
+    <div class="project-list">
+
+      <div class="project-card">
+        <div class="project-id">NODE-01<span class="period">Mar–Agt 2024</span></div>
+        <div>
+          <h3>Sistem Komunikasi LoRa (Tugas Akhir)</h3>
+          <span class="project-loc">Banda Aceh</span>
+          <ul>
+            <li>Merancang end-device ESP32 dengan modul LoRa RFM95W untuk komunikasi dua arah antara perangkat dan gateway LoRaWAN.</li>
+            <li>Mengintegrasikan network server LoRaWAN dengan Amazon DynamoDB melalui AWS IoT Core untuk pemrosesan data payload secara real-time.</li>
+            <li>Menguji performa dan keandalan sistem pada 2 kondisi lingkungan dengan 3 variasi jarak berbeda.</li>
+          </ul>
+          <div class="stack-row">
+            <span class="stack-tag">ESP32</span><span class="stack-tag">LoRa RFM95W</span><span class="stack-tag">AWS IoT Core</span><span class="stack-tag">DynamoDB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-id">NODE-02<span class="period">2024 · PIMNAS 37</span></div>
+        <div>
+          <h3>Sistem Pemantauan Sampah pada Saluran Irigasi (PKM-KC)</h3>
+          <span class="project-loc">Banda Aceh / Surabaya</span>
+          <ul>
+            <li>Memimpin tim beranggotakan 5 orang mengembangkan alat pemantauan dan penanganan sampah berbasis mikrokontroler ESP32.</li>
+            <li>Meraih pendanaan PKM Bidang Karsa Cipta dari Kemendikbudristek RI.</li>
+            <li>Lolos sebagai salah satu dari 3 delegasi Universitas Syiah Kuala untuk berkompetisi di PIMNAS 37, Universitas Airlangga.</li>
+          </ul>
+          <div class="stack-row">
+            <span class="stack-tag">ESP32</span><span class="stack-tag">Sensor IoT</span><span class="stack-tag">Manajemen Tim</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-id">NODE-03<span class="period">Agt–Sep 2024</span></div>
+        <div>
+          <h3>Intrusion Detection System — Magang IT Support BPS Provinsi Aceh</h3>
+          <span class="project-loc">Banda Aceh</span>
+          <ul>
+            <li>Mengembangkan sistem pendeteksian serangan DDoS menggunakan Snort dengan notifikasi otomatis melalui bot Telegram.</li>
+            <li>Melakukan instalasi sistem operasi Linux pada komputer server.</li>
+            <li>Mendokumentasikan topologi jaringan serta denah perangkat untuk mempermudah proses pemeliharaan.</li>
+          </ul>
+          <div class="stack-row">
+            <span class="stack-tag">Linux</span><span class="stack-tag">Snort</span><span class="stack-tag">Telegram Bot API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-id">NODE-04<span class="period">Agt–Des 2024</span></div>
+        <div>
+          <h3>Survei &amp; Pemetaan Infrastruktur IT Universitas Syiah Kuala</h3>
+          <span class="project-loc">Banda Aceh</span>
+          <ul>
+            <li>Melaksanakan survei lapangan infrastruktur IT di 4 fakultas dan mendata lebih dari 100 perangkat secara terperinci.</li>
+            <li>Mengidentifikasi posisi peletakan router dan switch serta mengevaluasi kondisi operasional perangkat.</li>
+            <li>Memvisualisasikan topologi jaringan tiap fakultas menggunakan Cisco Packet Tracer.</li>
+          </ul>
+          <div class="stack-row">
+            <span class="stack-tag">Cisco Packet Tracer</span><span class="stack-tag">Google Sheets</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONNECT SECTION -->
+<section id="connect" class="connect">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;">07 — Kontak</p>
+    <h2>Connect With Me</h2>
+    <p>Terbuka untuk kesempatan magang maupun pekerjaan penuh waktu di bidang cloud computing dan keamanan jaringan. Jangan ragu untuk menghubungi saya.</p>
+    <div class="connect-links">
+      <a class="connect-card" href="mailto:cutnayla.balqis@gmail.com">
+        <span class="clabel">Email</span>
+        <span class="cvalue">cutnayla.balqis@gmail.com</span>
+      </a>
+      <a class="connect-card" href="https://wa.me/6282274329461" target="_blank" rel="noopener">
+        <span class="clabel">WhatsApp</span>
+        <span class="cvalue">+62 822 7432 9461</span>
+      </a>
+      <a class="connect-card" href="#" target="_blank" rel="noopener">
+        <span class="clabel">LinkedIn</span>
+        <span class="cvalue">Cut Nayla Balqis</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Cut Nayla Balqis — Dibuat dengan fokus pada jaringan &amp; sistem cloud.
+</footer>
+
+<!-- SCRIPT UTK LIVE TYPING EFFECT -->
+<script>
+  const text = "Hi! Welcome to my portfolio";
+  const speed = 100; // kecepatan ketik dalam milidetik
+  let i = 0;
+
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("typing-text").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+  // Menjalankan fungsi setelah halaman selesai dimuat
+  window.onload = typeWriter;
+</script>
+
+</body>
+</html>
