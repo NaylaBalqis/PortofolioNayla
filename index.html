@@ -526,8 +526,8 @@ html<!DOCTYPE html>
   <div class="wrap about-grid">
     <div class="about-content">
       <p class="eyebrow">About Me</p>
-      <p>Saya lulusan S1 Teknik Komputer dari Universitas Syiah Kuala dengan fokus mendalam pada Jaringan Komputer, Internet of Things (IoT), dan Cloud Computing. Saya memiliki spesialisasi dalam merancang sistem komunikasi nirkabel berbasis LoRaWAN serta mengintegrasikannya dengan arsitektur cloud terdistribusi, seperti AWS Cloud.</p>
-      <p>Selain keahlian teknis di bidang infrastruktur IoT dan komputasi awan, saya memiliki dasar yang kuat dalam keamanan jaringan (*cybersecurity*). Saya juga berpengalaman dalam memimpin tim riset berbasis produk inovatif dan sangat menyukai penyelesaian masalah kompleks pada integrasi perangkat keras ke sistem jaringan.</p>
+      <p>Hi! I’m a Computer Engineering graduate from Syiah Kuala University with a growing focus in Cloud Computing and Cybersecurity. Leveraging my experience in building cloud-integrated IoT systems, i'm excited to solve more complex challenges in engineering digital architectures that are resilient against security vulnerabilities.</p>
+      <span class="info-sub">"An ongoing journey, fueled by relentless curiosity."</span>
     </div>
 
     <div>
@@ -880,17 +880,25 @@ html<!DOCTYPE html>
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Tombol silang (X) untuk tutup */
   .close-modal-btn {
     position: absolute;
-    top: 20px;
-    right: 24px;
-    font-size: 1.8rem;
-    color: #94a3b8;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #64748b;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     cursor: pointer;
-    transition: color 0.2s;
+    z-index: 20;
   }
-  .close-modal-btn:hover { color: #1e293b; }
+  .close-modal-btn:hover { color: #1e293b; background:#f1f5f9; }
 
   .modal-content h3 {
     margin-top: 0;
@@ -991,7 +999,7 @@ html<!DOCTYPE html>
   }
 
   /* --- PROJECT DETAIL MODAL / CAROUSEL --- */
-  .project-modal .modal-content{ max-width:640px; }
+  .project-modal .modal-content{ max-width:640px; padding-top:56px; }
   .project-carousel{
     position:relative;
     width:100%;
@@ -1007,9 +1015,13 @@ html<!DOCTYPE html>
     transition:transform .35s ease;
   }
   .carousel-slide{
-    min-width:100%; height:100%;
-    object-fit:cover;
+    min-width:100%;
+    height:100%;
+    width:100%;
+    object-fit:contain;
+    object-position:center;
     flex-shrink:0;
+    background:var(--surface-alt);
   }
   .carousel-btn{
     position:absolute; top:50%; transform:translateY(-50%);
@@ -1019,6 +1031,7 @@ html<!DOCTYPE html>
     display:flex; align-items:center; justify-content:center;
     box-shadow:0 2px 8px rgba(0,0,0,0.15);
     transition:background .2s ease;
+    z-index:5;
   }
   .carousel-btn:hover{ background:#fff; }
   .carousel-btn.prev{ left:10px; }
@@ -1026,6 +1039,7 @@ html<!DOCTYPE html>
   .carousel-dots{
     position:absolute; bottom:10px; left:0; right:0;
     display:flex; justify-content:center; gap:6px;
+    z-index:5;
   }
   .carousel-dot{
     width:7px; height:7px; border-radius:50%;
@@ -1279,49 +1293,49 @@ html<!DOCTYPE html>
 
       <div class="project-mini-card open-modal-btn" data-target="modal-proj1">
         <div class="mini-card-img">
-          <img src="GANTI_GAMBAR_LORA.jpg" alt="Sistem Komunikasi LoRa">
+          <img src="Perancangan_End-Device.jpg" alt="Sistem Komunikasi LoRa">
           <div class="mini-card-overlay">
             <button class="view-detail-btn">View Detail</button>
           </div>
         </div>
         <div class="mini-card-info">
-          <h4>Sistem Komunikasi LoRa</h4>
+          <h4>LoRaWAN Communication System</h4>
         </div>
       </div>
 
       <div class="project-mini-card open-modal-btn" data-target="modal-proj2">
         <div class="mini-card-img">
-          <img src="GANTI_GAMBAR_PKM.jpg" alt="Sistem Pemantauan Sampah">
+          <img src="IMG-20241007-WA0015.jpg" alt="Sistem Pemantauan Sampah">
           <div class="mini-card-overlay">
             <button class="view-detail-btn">View Detail</button>
           </div>
         </div>
         <div class="mini-card-info">
-          <h4>Pemantauan Sampah Irigasi</h4>
+          <h4>Eco-Flow System (IoT)</h4>
         </div>
       </div>
 
       <div class="project-mini-card open-modal-btn" data-target="modal-proj3">
         <div class="mini-card-img">
-          <img src="GANTI_GAMBAR_IDS.jpg" alt="Intrusion Detection System">
+          <img src="Bot telegram Snort.png" alt="Intrusion Detection System">
           <div class="mini-card-overlay">
             <button class="view-detail-btn">View Detail</button>
           </div>
         </div>
         <div class="mini-card-info">
-          <h4>Intrusion Detection System</h4>
+          <h4>Integrated IDS System (Snort &amp; Telegram Bot)</h4>
         </div>
       </div>
 
       <div class="project-mini-card open-modal-btn" data-target="modal-proj4">
         <div class="mini-card-img">
-          <img src="GANTI_GAMBAR_SURVEI.jpg" alt="Survei Infrastruktur IT USK">
+          <img src="survey_it.png" alt="Survei Infrastruktur IT USK">
           <div class="mini-card-overlay">
             <button class="view-detail-btn">View Detail</button>
           </div>
         </div>
         <div class="mini-card-info">
-          <h4>Survei Infrastruktur IT USK</h4>
+          <h4>IT Infrastructures Survey</h4>
         </div>
       </div>
 
@@ -1336,25 +1350,31 @@ html<!DOCTYPE html>
     <span class="close-modal-btn" data-target="modal-proj1">&times;</span>
     <div class="project-carousel" data-carousel>
       <div class="carousel-track">
-        <img class="carousel-slide" src="GANTI_SLIDE_LORA_1.jpg" alt="">
-        <img class="carousel-slide" src="GANTI_SLIDE_LORA_2.jpg" alt="">
-        <img class="carousel-slide" src="GANTI_SLIDE_LORA_3.jpg" alt="">
+        <img class="carousel-slide" src="diagram blok.jpg" alt="">
+        <img class="carousel-slide" src="Perancangan_End-Device.jpg" alt="">
+        <img class="carousel-slide" src="lingkungan nw.png" alt="">
+        <img class="carousel-slide" src="los 400m.jpg" alt="">
+        <img class="carousel-slide" src="non-los 400m.jpg" alt="">
+        <img class="carousel-slide" src="chirpstack.png" alt="">
+        <img class="carousel-slide" src="DynamoDb ss.png" alt="">
+        <img class="carousel-slide" src="psr new.png" alt="">
+      
       </div>
       <button class="carousel-btn prev">&larr;</button>
       <button class="carousel-btn next">&rarr;</button>
       <div class="carousel-dots"></div>
     </div>
-    <h3>Sistem Komunikasi LoRa (Tugas Akhir)</h3>
+    <h3>Development of the LoRa Communication System (Thesis)</h3>
     <p class="project-modal-desc">
       Merancang end-device ESP32 dengan modul LoRa RFM95W untuk komunikasi dua arah antara perangkat dan gateway LoRaWAN, terintegrasi dengan AWS IoT Core dan DynamoDB untuk pemrosesan data payload secara real-time. Diuji pada 2 kondisi lingkungan dengan 3 variasi jarak.
     </p>
     <div class="stack-icon-row">
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="ESP32" title="ESP32"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="LoRa RFM95W" title="LoRa RFM95W"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="AWS IoT Core" title="AWS IoT Core"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="DynamoDB" title="DynamoDB"></div>
+      <div class="stack-icon-item"><img src="https://cdn.simpleicons.org/arduino/00979D" alt="ArduinoIDE" title="ArduinoIDE"></div>
+      <div class="stack-icon-item"><img src="https://www.thethingsnetwork.org/docs/lorawan/icon.png" alt="LoRa RFM95W" title="LoRa RFM95W"></div>
+      <div class="stack-icon-item"><img src="https://www.chirpstack.io/img/logo.png" alt="ChirpStack" title="ChirpStack"></div>
+      <div class="stack-icon-item"><img src="https://www.pngfind.com/pngs/m/73-731630_aws-iot-logo-compasspoint-nonprofit-services-hd-png.png" alt="AWS IoT Core" title="AWS IoT Core"></div>
     </div>
-    <a href="https://github.com/GANTI-LINK-REPO-1" target="_blank" rel="noopener" class="btn btn-primary github-btn">
+    <a href="https://github.com/NaylaBalqis/LoRa-Communication.git" target="_blank" rel="noopener" class="btn btn-primary github-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
       Visit
     </a>
@@ -1422,22 +1442,29 @@ html<!DOCTYPE html>
     <span class="close-modal-btn" data-target="modal-proj4">&times;</span>
     <div class="project-carousel" data-carousel>
       <div class="carousel-track">
-        <img class="carousel-slide" src="GANTI_SLIDE_SURVEI_1.jpg" alt="">
-        <img class="carousel-slide" src="GANTI_SLIDE_SURVEI_2.jpg" alt="">
+        <img class="carousel-slide" src="survey map_page-0001.jpg" alt="">
+        <img class="carousel-slide" src="20240529_121152.jpg" alt="">
+        <img class="carousel-slide" src="20240529_113322.jpg" alt="">
+        <img class="carousel-slide" src="20240605_095002.jpg" alt="">
+        <img class="carousel-slide" src="FKIP signal.jpg" alt="">
+        <img class="carousel-slide" src="20240605_114913.jpg" alt="">
+        <img class="carousel-slide" src="20240605_100413.jpg" alt="">
+        <img class="carousel-slide" src="topolohi FKIP lt 2.jpg" alt="">
+
       </div>
       <button class="carousel-btn prev">&larr;</button>
       <button class="carousel-btn next">&rarr;</button>
       <div class="carousel-dots"></div>
     </div>
-    <h3>Survei &amp; Pemetaan Infrastruktur IT Universitas Syiah Kuala</h3>
+    <h3>USK IT Infrastructure Survey &amp; Mapping</h3>
     <p class="project-modal-desc">
-      Survei lapangan infrastruktur IT di 4 fakultas, mendata lebih dari 100 perangkat, mengidentifikasi posisi router/switch, dan memvisualisasikan topologi jaringan tiap fakultas menggunakan Cisco Packet Tracer.
+      IT infrastructure field survey project in 4 USK faculties, involving the documentation of specifications and conditions of more than 100 devices, identifying the position of Servers/Routers/Switches/Access Points, and visualizing a simple network topology for each faculty using Visual Paradigm Online.
     </p>
     <div class="stack-icon-row">
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Cisco Packet Tracer" title="Cisco Packet Tracer"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Google Sheets" title="Google Sheets"></div>
+      <div class="stack-icon-item"><img src="https://store-images.s-microsoft.com/image/apps.37179.b19e18e4-8129-4f14-9c5f-94ff9f478a8e.7039006e-f2b2-4482-98db-255ae2f58628.bd478170-6d94-42f7-b043-44f31827a0d2.png" alt="Cisco Packet Tracer" title="Cisco Packet Tracer"></div>
+      <div class="stack-icon-item"><img src="https://mailmeteor.com/logos/assets/PNG/Google_Sheets_Logo_512px.png" alt="Google Sheets" title="Google Sheets"></div>
     </div>
-    <a href="https://github.com/GANTI-LINK-REPO-4" target="_blank" rel="noopener" class="btn btn-primary github-btn">
+    <a href="https://docs.google.com/spreadsheets/d/1FHjCy0CQ_TkRNe5H9xtAam4q8_oQAdY7YCgVPNnqQmA/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary github-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
       Visit
     </a>
@@ -1472,7 +1499,7 @@ html<!DOCTYPE html>
 
 <!-- SCRIPT UTK LIVE TYPING EFFECT -->
 <script>
-  const text = "Hi! Welcome to my portfolio";
+  const text = "Hey there! Welcome to my portfolio";
   const speed = 100; // kecepatan ketik dalam milidetik
   let i = 0;
 
