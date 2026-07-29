@@ -379,22 +379,34 @@ html<!DOCTYPE html>
     letter-spacing:-0.02em;
   }
   .connect p{ color:var(--text-muted); max-width:50ch; margin:0 auto 34px; }
-  .connect-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
-  .connect-card{
+  .connect-links{ display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+
+  .connect-icon-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:58px;
+    height:58px;
+    border-radius:50%;
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px 26px;
-    min-width:190px;
-    transition:all .2s ease;
-    box-shadow: var(--shadow);
+    color:var(--text-muted);
+    box-shadow:var(--shadow);
+    transition:all .25s cubic-bezier(0.25,0.8,0.25,1);
   }
-  .connect-card:hover{ border-color:var(--accent); transform:translateY(-3px); }
-  .connect-card .clabel{
-    font-family:var(--font-mono); font-size:0.68rem; color:var(--accent-dim);
-    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px; display:block; font-weight: 600;
+
+  .connect-icon-btn:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+    transform:translateY(-5px) scale(1.06);
+    box-shadow:0 12px 24px rgba(168,141,132,0.3);
   }
-  .connect-card .cvalue{ font-size:0.95rem; color: var(--text); }
+
+  .connect-icon-btn svg{
+    width:24px;
+    height:24px;
+  }
 
   footer{
     padding:30px 0 50px;
@@ -488,17 +500,17 @@ html<!DOCTYPE html>
 
         <div class="cta-row" style="margin-bottom: 40px; gap: 12px;">
           <a href="#connect" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.78rem;">Hire Me</a>
-          <a href="https://drive.google.com/file/d/16yRfU650pWLgbEbkrKTX-QtTNpY4Yz84/view?usp=drive_link" class="btn btn-ghost" style="padding: 10px 20px; font-size: 0.78rem;">Download CV</a>
+          <a href="https://drive.google.com/file/d/1r6MGVOcAKj9lKp1gTZKhr7Gd4131Pu7I/view?usp=sharing" class="btn btn-ghost" style="padding: 10px 20px; font-size: 0.78rem;">Download CV</a>
         </div>
 
         <div class="social-row" style="display: flex; gap: 24px; align-items: center; width: 100%;">
           <span style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-right: -4px;">Find me:</span>
           
-          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+          <a href="https://www.linkedin.com/in/cut-nayla-balqis-6a6561246" target="_blank" rel="noopener" aria-label="LinkedIn" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
 
-          <a href="#" target="_blank" rel="noopener" aria-label="GitHub" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
+          <a href="https://github.com/NaylaBalqis" target="_blank" rel="noopener" aria-label="GitHub" style="color: var(--text-muted); transition: color 0.2s ease;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--text-muted)'">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
           </a>
 
@@ -532,7 +544,7 @@ html<!DOCTYPE html>
 
     <div>
       <div class="photo-frame">
-        <img src="IMG_3876.JPG" alt="Foto Cut Nayla Balqis">
+        <img src="Screenshot_20260730_014037_Gallery.jpg" alt="Foto Cut Nayla Balqis">
       </div>
     </div>
   </div>
@@ -1085,6 +1097,48 @@ html<!DOCTYPE html>
     width:max-content;
   }
 
+  /* --- SOCIAL LINK BUTTONS (khusus modal proyek) --- */
+  .modal-social-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:12px;
+  }
+
+  .modal-social-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:9px 16px;
+    border-radius:8px;
+    color:var(--text-muted);
+    background:transparent;
+    border:1px solid var(--border);
+    transition:all .2s ease;
+  }
+
+  .modal-social-btn svg{
+    flex-shrink:0;
+    color:var(--accent-dim);
+    transition:color .2s ease;
+  }
+
+  .modal-social-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent-dim);
+    background:var(--surface-alt);
+    transform:translateY(-2px);
+  }
+
+  .modal-social-btn:hover svg{
+    color:var(--accent);
+  }
+
 /* --- EXPERIENCE TIMELINE --- */
   .timeline{
     position:relative;
@@ -1125,10 +1179,15 @@ html<!DOCTYPE html>
     width:13px;
     height:13px;
     border-radius:50%;
-    background:var(--accent);
+    background:var(--bg);
     border:3px solid var(--bg);
     box-shadow:0 0 0 2px var(--accent);
     z-index:2;
+    transition:background .25s ease;
+  }
+
+  .timeline-item:hover::before{
+    background:var(--accent);
   }
   @media (max-width:768px){
     .timeline-item::before{
@@ -1156,10 +1215,26 @@ html<!DOCTYPE html>
     margin-top:18px;
     margin-left:auto;
     box-shadow:0 4px 12px rgba(168,141,132,0.25);
+    transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
   }
 
-  .timeline-content{ min-width:0; }
-  .timeline-content .info-card{ margin:0; }
+  .timeline-item:hover .timeline-period{
+    background:var(--accent-dim);
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 8px 18px rgba(168,141,132,0.35);
+  }
+
+  .timeline-content .info-card{
+    transition:transform .3s cubic-bezier(0.25, 0.8, 0.25, 1),
+               box-shadow .3s cubic-bezier(0.25, 0.8, 0.25, 1),
+               border-color .3s ease;
+  }
+
+  .timeline-item:hover .timeline-content .info-card{
+    transform:translateY(-5px);
+    box-shadow:0 12px 24px rgba(168,141,132,0.18);
+    border-color:var(--accent);
+  }
 
   @media (max-width:768px){
     .timeline-item{
@@ -1174,6 +1249,97 @@ html<!DOCTYPE html>
       padding:6px 16px;
       font-size:0.78rem;
     }
+  }
+
+  /* --- CERTIFICATE CAROUSEL --- */
+  .cert-carousel-wrap{
+    position:relative;
+  }
+
+  .cert-carousel{
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:12px 4px 28px;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .cert-carousel::-webkit-scrollbar{ display:none; }
+
+  .cert-card{
+    position:relative;
+    flex:0 0 auto;
+    width:260px;
+    scroll-snap-align:start;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(0.25,0.8,0.25,1),
+              box-shadow .35s cubic-bezier(0.25,0.8,0.25,1),
+              border-color .35s ease;
+  }
+
+  .cert-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 18px 32px rgba(168,141,132,0.28);
+    border-color:var(--accent);
+    z-index:2;
+  }
+
+  .cert-card-img{
+    width:100%;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:var(--surface-alt);
+  }
+
+  .cert-card-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+  }
+
+  .cert-card:hover .cert-card-img img{
+    transform:scale(1.1);
+  }
+
+  .cert-nav-btn{
+    position:absolute;
+    top:38%;
+    transform:translateY(-50%);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:all .2s ease;
+    z-index:3;
+  }
+
+  .cert-nav-btn:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+    transform:translateY(-50%) scale(1.08);
+  }
+
+  .cert-nav-btn.cert-prev{ left:-14px; }
+  .cert-nav-btn.cert-next{ right:-14px; }
+
+  @media (max-width:768px){
+    .cert-nav-btn{ display:none; }
+    .cert-card{ width:220px; }
   }
 
 </style>
@@ -1311,7 +1477,7 @@ html<!DOCTYPE html>
           </div>
         </div>
         <div class="mini-card-info">
-          <h4>Eco-Flow System (IoT)</h4>
+          <h4>Eco-Flow System</h4>
         </div>
       </div>
 
@@ -1366,13 +1532,13 @@ html<!DOCTYPE html>
     </div>
     <h3>Development of the LoRa Communication System (Thesis)</h3>
     <p class="project-modal-desc">
-      Merancang end-device ESP32 dengan modul LoRa RFM95W untuk komunikasi dua arah antara perangkat dan gateway LoRaWAN, terintegrasi dengan AWS IoT Core dan DynamoDB untuk pemrosesan data payload secara real-time. Diuji pada 2 kondisi lingkungan dengan 3 variasi jarak.
+      Developing a communication system for IoT devices for monitoring and handling automatic waste in rice field irrigation channels based on LoRaWAN technology. Designing the system end-device by integrating ESP32 with the LoRa RFM95W module for two-way communication between the device and the LoRaWAN gateway, integrated with AWS IoT Core and DynamoDB for real-time payload data processing. Tested in 2 environmental conditions with 3 different distance variations to evaluate the reliability of data transmission.
     </p>
     <div class="stack-icon-row">
-      <div class="stack-icon-item"><img src="https://cdn.simpleicons.org/arduino/00979D" alt="ArduinoIDE" title="ArduinoIDE"></div>
-      <div class="stack-icon-item"><img src="https://www.thethingsnetwork.org/docs/lorawan/icon.png" alt="LoRa RFM95W" title="LoRa RFM95W"></div>
-      <div class="stack-icon-item"><img src="https://www.chirpstack.io/img/logo.png" alt="ChirpStack" title="ChirpStack"></div>
-      <div class="stack-icon-item"><img src="https://www.pngfind.com/pngs/m/73-731630_aws-iot-logo-compasspoint-nonprofit-services-hd-png.png" alt="AWS IoT Core" title="AWS IoT Core"></div>
+      <div class="stack-icon-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Arduino_Logo.svg/1280px-Arduino_Logo.svg.png" alt="ArduinoIDE" title="ArduinoIDE"></div>
+      <div class="stack-icon-item"><img src="https://aptinex.com/wp-content/uploads/2017/09/iot-lora-alliance-logo.svg.png" alt="LoRa RFM95W" title="LoRa RFM95W"></div>
+      <div class="stack-icon-item"><img src="https://avatars.githubusercontent.com/u/56792266?s=280&v=4" alt="ChirpStack" title="ChirpStack"></div>
+      <div class="stack-icon-item"><img src="https://zylitix.ai/wp-content/uploads/2025/10/AWS-IOT-2.png" alt="AWS IoT Core" title="AWS IoT Core"></div>
     </div>
     <a href="https://github.com/NaylaBalqis/LoRa-Communication.git" target="_blank" rel="noopener" class="btn btn-primary github-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -1386,26 +1552,44 @@ html<!DOCTYPE html>
     <span class="close-modal-btn" data-target="modal-proj2">&times;</span>
     <div class="project-carousel" data-carousel>
       <div class="carousel-track">
-        <img class="carousel-slide" src="GANTI_SLIDE_PKM_1.jpg" alt="">
-        <img class="carousel-slide" src="GANTI_SLIDE_PKM_2.jpg" alt="">
+        <img class="carousel-slide" src="IMG-20241007-WA0007.jpg" alt="">
+        <img class="carousel-slide" src="Picture1.jpg" alt="">
+        <img class="carousel-slide" src="integrasi.png" alt="">
+        <img class="carousel-slide" src="mobileapp.png" alt="">
+        <img class="carousel-slide" src="angkat.png" alt="">
+        <img class="carousel-slide" src="POSTER ECOFLOW_Poster PKM copy.jpg" alt="">
+        <img class="carousel-slide" src="Sertifikat HKI Aplikasi Eco-Flow_Cut Nayla Balqis_page-0001.jpg" alt="">
       </div>
       <button class="carousel-btn prev">&larr;</button>
       <button class="carousel-btn next">&rarr;</button>
       <div class="carousel-dots"></div>
     </div>
-    <h3>Sistem Pemantauan Sampah pada Saluran Irigasi (PKM-KC)</h3>
+    <h3>ESP32 microcontroller-based waste monitoring and handling system in rice field irrigation channels integrated with car applications (PKM-KC)</h3>
     <p class="project-modal-desc">
-      Memimpin tim beranggotakan 5 orang mengembangkan alat pemantauan dan penanganan sampah berbasis mikrokontroler ESP32. Meraih pendanaan PKM Bidang Karsa Cipta dari Kemendikbudristek RI dan lolos sebagai delegasi USK di PIMNAS 37.
+      A team project to develop an automated waste monitoring and management system for rice field irrigation channels based on IoT technology integrated with a mobile application called Eco-Flow. Received PKM funding in the Creative Work Sector from the Indonesian Ministry of Education, Culture, Research, and Technology in 2024 and qualified as a USK delegate at PIMNAS 37.
     </p>
     <div class="stack-icon-row">
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="ESP32" title="ESP32"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Sensor IoT" title="Sensor IoT"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Manajemen Tim" title="Manajemen Tim"></div>
+      <div class="stack-icon-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Arduino_Logo.svg/1280px-Arduino_Logo.svg.png" alt="ESP32" title="ESP32"></div>
+      <div class="stack-icon-item"><img src="https://brandlogos.net/wp-content/uploads/2025/03/firebase_icon-logo_brandlogos.net_tcvck-512x646.png" alt="Sensor IoT" title="Firebase"></div>
+      <div class="stack-icon-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Flutter_logo.svg/960px-Flutter_logo.svg.png" alt="Manajemen Tim" title="Flutter"></div>
     </div>
-    <a href="https://github.com/GANTI-LINK-REPO-2" target="_blank" rel="noopener" class="btn btn-primary github-btn">
+
+    <div class="modal-social-row">
+      <a href="https://www.instagram.com/pkmkc_ecoflow" target="_blank" rel="noopener" class="modal-social-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        Instagram
+      </a>
+      <a href="https://www.youtube.com/@pkmkc_ecoflow_2024-w1t" target="_blank" rel="noopener" class="modal-social-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+        YouTube
+      </a>
+    </div>
+
+    <a href="https://github.com/AzmiLamkaruna054/Ecoflow.git" target="_blank" rel="noopener" class="btn btn-primary github-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
       Visit
     </a>
+
   </div>
 </div>
 
@@ -1421,14 +1605,14 @@ html<!DOCTYPE html>
       <button class="carousel-btn next">&rarr;</button>
       <div class="carousel-dots"></div>
     </div>
-    <h3>Intrusion Detection System — Magang IT Support BPS Aceh</h3>
+    <h3>IDS System with Telegram Bot Integration</h3>
     <p class="project-modal-desc">
-      Mengembangkan sistem pendeteksian serangan DDoS menggunakan Snort dengan notifikasi otomatis melalui bot Telegram, instalasi Linux pada server, serta dokumentasi topologi jaringan.
+      Developing an early detection system for DDoS attacks using Snort with automatic notifications via Telegram bot.
     </p>
     <div class="stack-icon-row">
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Linux" title="Linux"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Snort" title="Snort"></div>
-      <div class="stack-icon-item"><img src="GANTI_LINK_ICON.png" alt="Telegram Bot API" title="Telegram Bot API"></div>
+      <div class="stack-icon-item"><img src="https://pngimg.com/uploads/linux/linux_PNG1.png" alt="Linux" title="Linux"></div>
+      <div class="stack-icon-item"><img src="https://images.icon-icons.com/2699/PNG/512/snort_logo_icon_167981.png" alt="Snort" title="Snort"></div>
+      <div class="stack-icon-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/PuTTY_Icon.svg/1280px-PuTTY_Icon.svg.png" alt="putty" title="putty"></div>
     </div>
     <a href="https://github.com/GANTI-LINK-REPO-3" target="_blank" rel="noopener" class="btn btn-primary github-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -1471,30 +1655,130 @@ html<!DOCTYPE html>
   </div>
 </div>
 
+</div>
+
+<!-- 7.5 CERTIFICATE SECTION -->
+<section id="certificates">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom: 34px;">Certificate</p>
+
+    <div class="cert-carousel-wrap">
+      <button class="cert-nav-btn cert-prev" aria-label="Sebelumnya">&larr;</button>
+      <button class="cert-nav-btn cert-next" aria-label="Selanjutnya">&rarr;</button>
+
+      <div class="cert-carousel" id="certCarousel">
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert1">
+          <div class="cert-card-img">
+            <img src="Sertifikat Pendanaan_Cut Nayla Balqis_2104111010024_PKMKC_page-0001.jpg" alt="Sertifikat 1">
+          </div>
+        </div>
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert2">
+          <div class="cert-card-img">
+            <img src="Sertifikat PIMNAS_Cut Nayla Balqis_2104111010024_PKMKC_page-0001.jpg" alt="Sertifikat 2">
+          </div>
+        </div>
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert3">
+          <div class="cert-card-img">
+            <img src="Sertifikat Top 50 Innovillage_Cut  Nayla Balqis_2104111010024_page-0001.jpg" alt="Sertifikat 3">
+          </div>
+        </div>
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert4">
+          <div class="cert-card-img">
+            <img src="Sertifikat_CUT NAYLA BALQIS_Fundamental of Associate Network Administrator - Nasional_page-0001.jpg" alt="Sertifikat 4">
+          </div>
+        </div>
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert5">
+          <div class="cert-card-img">
+            <img src="Cut Nayla Balqis - Sertifikat Excel Batch 8_page-0002.jpg" alt="Sertifikat 5">
+          </div>
+        </div>
+
+        <div class="cert-card open-modal-btn" data-target="modal-cert6">
+          <div class="cert-card-img">
+            <img src="Sertifikat GemastikXV_Desain Pengalaman Pengguna_Cut Nayla Balqis_page-0001.jpg" alt="Sertifikat 6">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DETAIL SERTIFIKAT (klik card untuk lihat versi besar) -->
+<div id="modal-cert1" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert1">&times;</span>
+    <h3>PKM-KC Funding Recipients in 2024</h3>
+    <img src="Sertifikat Pendanaan_Cut Nayla Balqis_2104111010024_PKMKC_page-0001.jpg" alt="Sertifikat 1" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
+<div id="modal-cert2" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert2">&times;</span>
+    <h3>Participants of PIMNAS 37 in 2024</h3>
+    <img src="Sertifikat PIMNAS_Cut Nayla Balqis_2104111010024_PKMKC_page-0001.jpg" alt="Sertifikat 2" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
+<div id="modal-cert3" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert3">&times;</span>
+    <h3>Funding Winners and Finalists of the Top 50 Social Project Innovillage 2024</h3>
+    <img src="Sertifikat Top 50 Innovillage_Cut  Nayla Balqis_2104111010024_page-0001.jpg" alt="Sertifikat 3" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
+<div id="modal-cert4" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert4">&times;</span>
+    <h3>Fundamental of Associate Network Administrator - Digitalent Academy</h3>
+    <img src="Sertifikat_CUT NAYLA BALQIS_Fundamental of Associate Network Administrator - Nasional_page-0001.jpg" alt="Sertifikat 4" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
+<div id="modal-cert5" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert5">&times;</span>
+    <h3>Intensive Bootcamp Ms. Excel Specialist - Karirnex</h3>
+    <img src="Cut Nayla Balqis - Sertifikat Excel Batch 8_page-0002.jpg" alt="Sertifikat 5" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
+<div id="modal-cert6" class="custom-modal">
+  <div class="modal-content" style="max-width:520px;">
+    <span class="close-modal-btn" data-target="modal-cert5">&times;</span>
+    <h3>Participants of Gemastik XV in 2022</h3>
+    <img src="Sertifikat GemastikXV_Desain Pengalaman Pengguna_Cut Nayla Balqis_page-0001.jpg" alt="Sertifikat 6" style="width:100%; height:auto; border-radius:10px; margin-top:14px;">
+  </div>
+</div>
+
 <!-- 8. CONNECT SECTION -->
 <section id="connect" class="connect">
   <div class="wrap">
     <p class="eyebrow" style="justify-content:center;">Connect With Me</p>
-    <p>Terbuka untuk kesempatan magang maupun pekerjaan penuh waktu di bidang cloud computing dan keamanan jaringan. Jangan ragu untuk menghubungi saya.</p>
+    <p>I'm open to internships and full-time positions in cloud computing and network security. Please feel free to contact me.</p>
     <div class="connect-links">
-      <a class="connect-card" href="mailto:cutnayla.balqis@gmail.com">
-        <span class="clabel">Email</span>
-        <span class="cvalue">cutnayla.balqis@gmail.com</span>
+      <a class="connect-icon-btn" href="mailto:cutnayla.balqis@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
       </a>
-      <a class="connect-card" href="https://wa.me/6282274329461" target="_blank" rel="noopener">
-        <span class="clabel">WhatsApp</span>
-        <span class="cvalue">+62 822 7432 9461</span>
+      <a class="connect-icon-btn" href="https://wa.me/6282274329461" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.04 4a7.94 7.94 0 0 0-6.87 11.87L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97h.01a7.94 7.94 0 0 0 5.55-13.54zm-5.56 12.2a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.95 4.65 6.6 6.6 0 0 1-6.56 6.58zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.19-.5.64-.62.77-.11.13-.23.15-.42.05a5.4 5.4 0 0 1-1.6-.98 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.23.3-.35.1-.11.13-.19.2-.32.06-.13.03-.24-.02-.34-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38c-.13 0-.34.05-.52.24-.18.19-.68.66-.68 1.6s.7 1.86.8 1.99c.1.13 1.38 2.11 3.36 2.95.47.2.83.32 1.12.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
       </a>
-      <a class="connect-card" href="#" target="_blank" rel="noopener">
-        <span class="clabel">LinkedIn</span>
-        <span class="cvalue">Cut Nayla Balqis</span>
+      <a class="connect-icon-btn" href="https://www.linkedin.com/in/cut-nayla-balqis-6a6561246" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
       </a>
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Cut Nayla Balqis — Cloud Computing &amp; Cybersecurity Enthusiast
+  © Cut Nayla Balqis 2026 
 </footer>
 
 <!-- SCRIPT UTK LIVE TYPING EFFECT -->
@@ -1592,6 +1876,23 @@ html<!DOCTYPE html>
       prevBtn.addEventListener('click', () => goTo(index - 1));
       nextBtn.addEventListener('click', () => goTo(index + 1));
     });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('certCarousel');
+    const prevBtn = document.querySelector('.cert-prev');
+    const nextBtn = document.querySelector('.cert-next');
+    if (carousel && prevBtn && nextBtn) {
+      const scrollAmount = 282; // lebar card + gap
+      prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      });
+    }
   });
 </script>
 
